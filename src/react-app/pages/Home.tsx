@@ -3,6 +3,7 @@ import HeroSection from '@/react-app/components/HeroSection';
 import ServicesSection from '@/react-app/components/ServicesSection';
 import WhyChooseSection from '@/react-app/components/WhyChooseSection';
 import ContactSection from '@/react-app/components/ContactSection';
+import WhatsAppChatButton from '@/react-app/components/WhatsAppChatButton';
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
       <ServicesSection />
       <WhyChooseSection />
       <ContactSection />
+      <WhatsAppChatButton />
     </main>
   );
 }

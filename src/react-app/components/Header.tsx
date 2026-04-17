@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import NawaLogo from '../../../images/nawa_logo.png';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -94,18 +95,13 @@ export default function Header() {
       <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <a href="#" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-violet-500 rounded-xl rotate-6 group-hover:rotate-12 transition-transform duration-300" />
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-violet-600 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">N</span>
-            </div>
-          </div>
+          <img src={NawaLogo} alt="NAWA Logo" className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-110" />
           <span className="text-xl font-bold text-white">NAWA - The Core</span>
         </a>
 
         {/* Navigation */}
         <nav className="hidden md:flex items-center gap-8">
-          {['Services', 'About', 'Process', 'Contact'].map((item) => (
+          {['Services', 'About', 'Contact'].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}

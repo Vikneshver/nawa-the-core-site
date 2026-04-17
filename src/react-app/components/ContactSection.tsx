@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { Send, Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import { useScrollAnimation } from '@/react-app/hooks/useScrollAnimation';
+import NawaLogo from '../../../images/nawa_logo.png';
 
 export default function ContactSection() {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  
+
   const headerAnimation = useScrollAnimation();
   const contentLeftAnimation = useScrollAnimation();
   const contentRightAnimation = useScrollAnimation();
@@ -20,127 +22,161 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/egovpmu2022@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          phone: formState.phone || 'Not provided',
+          company: formState.company || 'Not provided',
+          message: formState.message,
+          _subject: `New Contact Form Submission from ${formState.name}`,
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setFormState({ name: '', email: '', phone: '', company: '', message: '' });
+      } else {
+        console.error('Form submission failed:', await response.text());
+        alert('Sorry, there was a problem sending your message.');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Sorry, there was a problem sending your message.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section id="contact" className="relative py-[120px] overflow-hidden">
-      {/* Background */}
+    <section id="contact" className="relative overflow-hidden py-[120px]">
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a0f1c] via-[#080c17] to-[#050810]" />
-      
-      {/* Decorative elements */}
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-radial from-violet-500/10 via-transparent to-transparent rounded-full translate-y-1/2 -translate-x-1/4" />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-radial from-blue-500/10 via-transparent to-transparent rounded-full -translate-y-1/2 translate-x-1/4" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6">
-        {/* Section Header */}
-        <div 
+      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/2 rounded-full bg-gradient-radial from-violet-500/10 via-transparent to-transparent" />
+      <div className="absolute right-0 top-0 h-[400px] w-[400px] -translate-y-1/2 translate-x-1/4 rounded-full bg-gradient-radial from-blue-500/10 via-transparent to-transparent" />
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
+        <div
           ref={headerAnimation.ref}
-          className={`text-center max-w-2xl mx-auto mb-16 animate-on-scroll ${headerAnimation.isVisible ? 'is-visible' : ''}`}
+          className={`animate-on-scroll mx-auto mb-16 max-w-2xl text-center ${headerAnimation.isVisible ? 'is-visible' : ''
+            }`}
         >
-          <span className="inline-block px-4 py-2 rounded-full glass text-sm font-medium text-violet-400 mb-6">
+          <span className="glass mb-6 inline-block rounded-full px-4 py-2 text-sm font-medium text-violet-400">
             Get In Touch
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-            Let's Build Something{' '}
-            <span className="text-gradient">Amazing</span>
+          <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+            Let's Build Something <span className="text-gradient">Amazing</span>
           </h2>
           <p className="text-lg text-white/60">
-            Ready to transform your digital presence? We'd love to hear about your project.
+            Ready to transform your digital presence? We'd love to hear about your
+            project.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-12 items-start">
-          {/* Contact Info */}
-          <div 
+        <div className="grid items-start gap-12 lg:grid-cols-5">
+          <div
             ref={contentLeftAnimation.ref}
-            className={`lg:col-span-2 space-y-8 animate-slide-left ${contentLeftAnimation.isVisible ? 'is-visible' : ''}`}
+            className={`space-y-8 animate-slide-left lg:col-span-2 ${contentLeftAnimation.isVisible ? 'is-visible' : ''
+              }`}
           >
             <div>
-              <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
-              <p className="text-white/60 mb-8">
+              <h3 className="mb-6 text-2xl font-bold text-white">Contact Information</h3>
+              <p className="mb-8 text-white/60">
                 Fill out the form and our team will get back to you within 24 hours.
               </p>
             </div>
 
             <div className="space-y-6">
-              <ContactInfo 
-                icon={Mail} 
-                label="Email Us" 
-                value="hello@nawa.com" 
-                href="mailto:hello@nawa.com"
+              <ContactInfo
+                icon={Mail}
+                label="Email Us"
+                value="contactus@nawa.com"
+                href="mailto:contactus@nawa.com"
               />
-              <ContactInfo 
-                icon={Phone} 
-                label="Call Us" 
-                value="+968 7737 5403" 
+              <ContactInfo
+                icon={Phone}
+                label="Call Us"
+                value="+968 7737 5403"
                 href="tel:+96877375403"
               />
-              <ContactInfo 
-                icon={MapPin} 
-                label="Visit Us" 
+              <ContactInfo
+                icon={MapPin}
+                label="Visit Us"
                 value={
-                  <>
-                    Masar Al Afiya LLC, Building 2865, Al Khoud, Seeb 113, Muscat, Oman
-                  </>
+                  <>Masar Al Afiya LLC, Building 2865, Al Khoud, Seeb 113, Muscat, Oman</>
                 }
                 href="https://maps.google.com/?q=Masar+Al+Afiya+LLC,+Building+2865,+Al+Khoud,+Seeb+113,+Muscat,+Oman"
               />
             </div>
 
-            {/* Trust Statement */}
-            <div className="pt-8 border-t border-white/10">
-              <div className="flex items-center gap-2 text-white/80 font-medium text-sm mb-3">
-                <Sparkles className="w-4 h-4 text-blue-400" />
+            <div className="border-t border-white/10 pt-8">
+              <div className="mb-3 flex items-center gap-2 text-sm font-medium text-white/80">
+                <Sparkles className="h-4 w-4 text-blue-400" />
                 Our Commitment
               </div>
-              <p className="text-white/50 text-sm leading-relaxed">
-                We believe in building lasting relationships founded on trust, transparency, and technical excellence. When you partner with NAWA, you choose a dedicated team that prioritizes your success and data security above all else.
+              <p className="text-sm leading-relaxed text-white/50">
+                We believe in building lasting relationships founded on trust,
+                transparency, and technical excellence. When you partner with NAWA,
+                you choose a dedicated team that prioritizes your success and data
+                security above all else.
               </p>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div 
+          <div
             ref={contentRightAnimation.ref}
-            className={`lg:col-span-3 animate-slide-right ${contentRightAnimation.isVisible ? 'is-visible' : ''}`}
+            className={`animate-slide-right lg:col-span-3 ${contentRightAnimation.isVisible ? 'is-visible' : ''
+              }`}
           >
-            <div className="glass rounded-2xl p-8 border border-white/10 relative overflow-hidden">
-              {/* Gradient accent */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/20 to-violet-500/20 blur-3xl" />
-              
+            <div className="glass relative overflow-hidden rounded-2xl border border-white/10 p-8">
+              <div className="absolute right-0 top-0 h-32 w-32 bg-gradient-to-br from-blue-500/20 to-violet-500/20 blur-3xl" />
+
               {isSubmitted ? (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mx-auto mb-6">
-                    <Send className="w-7 h-7 text-white" />
+                <div className="py-12 text-center">
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500">
+                    <Send className="h-7 w-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-3">Message Sent!</h3>
+                  <h3 className="mb-3 text-2xl font-bold text-white">Message Sent!</h3>
                   <p className="text-white/60">
                     Thank you for reaching out. We'll be in touch within 24 hours.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="relative space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
                     <FormInput
                       label="Your Name"
-                      placeholder="John Doe"
+                      placeholder="Vikki"
                       value={formState.name}
                       onChange={(v) => setFormState({ ...formState, name: v })}
                       required
                     />
                     <FormInput
-                      label="Email Address"
-                      type="email"
-                      placeholder="john@company.com"
-                      value={formState.email}
-                      onChange={(v) => setFormState({ ...formState, email: v })}
-                      required
+                      label="Phone Number"
+                      type="tel"
+                      placeholder="Your Phone Number"
+                      value={formState.phone}
+                      maxLength={13}
+                      onChange={(v) => {
+                        setFormState({ ...formState, phone: v.replace(/[^0-9+]/g, '') });
+                      }}
                     />
                   </div>
+                  <FormInput
+                    label="Email Address"
+                    type="email"
+                    placeholder="vikki@company.com"
+                    value={formState.email}
+                    onChange={(v) => setFormState({ ...formState, email: v })}
+                    required
+                  />
                   <FormInput
                     label="Company"
                     placeholder="Your Company Name"
@@ -154,21 +190,21 @@ export default function ContactSection() {
                     onChange={(v) => setFormState({ ...formState, message: v })}
                     required
                   />
-                  
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 px-8 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold text-lg flex items-center justify-center gap-3 hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed group"
+                    className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>
-                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                         Sending...
                       </>
                     ) : (
                       <>
                         Send Message
-                        <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <Send className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                       </>
                     )}
                   </button>
@@ -178,26 +214,17 @@ export default function ContactSection() {
           </div>
         </div>
 
-        {/* Footer */}
-        <footer 
+        <footer
           ref={footerAnimation.ref}
-          className={`mt-24 pt-12 border-t border-white/10 animate-fade-in ${footerAnimation.isVisible ? 'is-visible' : ''}`}
+          className={`mt-24 border-t border-white/10 pt-12 animate-fade-in ${footerAnimation.isVisible ? 'is-visible' : ''
+            }`}
         >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center text-white font-bold text-lg">
-                N
-              </div>
-              <span className="text-white font-semibold text-lg">NAWA - The Core</span>
+              <img src={NawaLogo} alt="NAWA Logo" className="h-10 w-auto object-contain" />
+              <span className="text-lg font-semibold text-white">NAWA - The Core</span>
             </div>
-            <div className="flex items-center gap-8 text-white/50 text-sm">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Cookies</a>
-            </div>
-            <p className="text-white/40 text-sm">
-              © 2026 NAWA. All rights reserved.
-            </p>
+            <p className="text-sm text-white/40">(c) 2026 NAWA. All rights reserved.</p>
           </div>
         </footer>
       </div>
@@ -214,19 +241,24 @@ interface ContactInfoProps {
 
 function ContactInfo({ icon: Icon, label, value, href }: ContactInfoProps) {
   const Wrapper = href ? 'a' : 'div';
+
   return (
-    <Wrapper 
+    <Wrapper
       href={href}
       target={href?.startsWith('http') ? '_blank' : undefined}
       rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-      className={`flex items-start gap-4 group ${href ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''}`}
+      className={`group flex items-start gap-4 ${href ? 'cursor-pointer transition-opacity hover:opacity-90' : ''
+        }`}
     >
-      <div className="w-12 h-12 rounded-xl glass flex items-center justify-center shrink-0 group-hover:border-blue-500/50 transition-colors">
-        <Icon className="w-5 h-5 text-blue-400" />
+      <div className="glass flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors group-hover:border-blue-500/50">
+        <Icon className="h-5 w-5 text-blue-400" />
       </div>
       <div>
-        <div className="text-white/50 text-sm mb-1">{label}</div>
-        <div className={`text-white font-medium ${href ? 'group-hover:text-blue-400 transition-colors' : ''}`}>
+        <div className="mb-1 text-sm text-white/50">{label}</div>
+        <div
+          className={`font-medium text-white ${href ? 'transition-colors group-hover:text-blue-400' : ''
+            }`}
+        >
           {value}
         </div>
       </div>
@@ -241,14 +273,23 @@ interface FormInputProps {
   value: string;
   onChange: (value: string) => void;
   required?: boolean;
+  maxLength?: number;
 }
 
-function FormInput({ label, type = 'text', placeholder, value, onChange, required }: FormInputProps) {
+function FormInput({
+  label,
+  type = 'text',
+  placeholder,
+  value,
+  onChange,
+  required,
+  maxLength,
+}: FormInputProps) {
   return (
     <div>
-      <label className="block text-white/70 text-sm font-medium mb-2">
+      <label className="mb-2 block text-sm font-medium text-white/70">
         {label}
-        {required && <span className="text-violet-400 ml-1">*</span>}
+        {required && <span className="ml-1 text-violet-400">*</span>}
       </label>
       <input
         type={type}
@@ -256,7 +297,8 @@ function FormInput({ label, type = 'text', placeholder, value, onChange, require
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition-all"
+        maxLength={maxLength}
+        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white transition-all placeholder:text-white/30 focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
       />
     </div>
   );
@@ -270,12 +312,18 @@ interface FormTextareaProps {
   required?: boolean;
 }
 
-function FormTextarea({ label, placeholder, value, onChange, required }: FormTextareaProps) {
+function FormTextarea({
+  label,
+  placeholder,
+  value,
+  onChange,
+  required,
+}: FormTextareaProps) {
   return (
     <div>
-      <label className="block text-white/70 text-sm font-medium mb-2">
+      <label className="mb-2 block text-sm font-medium text-white/70">
         {label}
-        {required && <span className="text-violet-400 ml-1">*</span>}
+        {required && <span className="ml-1 text-violet-400">*</span>}
       </label>
       <textarea
         placeholder={placeholder}
@@ -283,7 +331,7 @@ function FormTextarea({ label, placeholder, value, onChange, required }: FormTex
         onChange={(e) => onChange(e.target.value)}
         required={required}
         rows={5}
-        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none"
+        className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white transition-all placeholder:text-white/30 focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
       />
     </div>
   );

@@ -1,4 +1,8 @@
 import GlowingOrb from './GlowingOrb';
+import periyarLogo from '../../../images/Periyar_Maniammai_Institute_of_Science_&_Technology_logo.png';
+import studioD from '../../../images/studiod.jfif';
+import shreepathy from '../../../images/shreepathy.jfif';
+import teaBoy from '../../../images/teaboy.jfif';
 
 export default function HeroSection() {
   return (
@@ -30,19 +34,31 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10">
               <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
               <span className="text-sm font-medium text-white/80">Now accepting new clients</span>
+              {/* <span className="text-sm font-medium text-white/80">
+                Helping businesses grow & scale 🚀
+              </span> */}
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight">
+            {/* <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight">
               <span className="text-white">A New Beginning</span>
               <br />
               <span className="text-white">for </span>
               <span className="text-gradient">Digital Growth</span>
+            </h1> */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+              <span className="text-white">
+                Get More Customers. Scale Your Business.
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
+                We Build Everything You Need.
+              </span>
             </h1>
 
             {/* Subheadline */}
             <p className="text-lg sm:text-xl text-white/60 max-w-xl leading-relaxed">
-              We craft exceptional digital experiences that elevate brands and drive measurable results. From stunning websites to powerful marketing strategies.
+              From digital marketing to custom-built systems — we help businesses generate leads, automate operations, and grow faster.
             </p>
 
             {/* CTA Buttons */}
@@ -55,8 +71,8 @@ export default function HeroSection() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-violet-500 transition-transform duration-300 group-hover:scale-105" />
                 {/* Shimmer effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-              
-               <span className="relative">Get a Free Consultation</span>
+
+                <span className="relative">Get a Free Consultation</span>
                 <svg className="relative w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -77,22 +93,33 @@ export default function HeroSection() {
             <div className="flex items-center gap-6 pt-8 border-t border-white/10">
               <div className="flex -space-x-3">
                 {[
-                  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop',
-                  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop',
-                  'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=80&h=80&fit=crop',
-                  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop',
+                  periyarLogo,
+                  shreepathy,
+                  teaBoy,
+                  studioD,
                 ].map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    className="w-10 h-10 rounded-full border-2 border-[#0d1425] object-cover"
-                  />
+                  <div key={i} className="relative group hover:z-50">
+                    <img
+                      src={src}
+                      alt="Client Logo"
+                      className="relative z-10 w-10 h-10 rounded-full border-2 border-white object-cover transition-transform duration-300 group-hover:scale-110 cursor-pointer"
+                    />
+                    {/* Full Image Popover */}
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-50">
+                      <div className="bg-[#0f172a]/95 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-2xl flex items-center justify-center min-w-[120px]">
+                        <img
+                          src={src}
+                          alt="Full Logo"
+                          className="w-auto h-auto max-w-[200px] max-h-[100px] object-contain rounded-lg"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
               <div>
-                <p className="text-white font-semibold">50+ Projects Delivered</p>
-                <p className="text-white/50 text-sm">Trusted by industry leaders</p>
+                <p className="text-white font-semibold">20+ Businesses Served</p>
+                <p className="text-white/50 text-sm">Across marketing & custom systems</p>
               </div>
             </div>
           </div>
